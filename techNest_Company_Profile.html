@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>techNest — Company Profile 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0c10;
+    --ink-2: #111520;
+    --ink-3: #1b2030;
+    --card: #141824;
+    --card-2: #1e2538;
+    --accent: #00d4ff;
+    --accent-2: #00ffa3;
+    --accent-3: #7b5ea7;
+    --gold: #f0c060;
+    --text: #e8eaf0;
+    --muted: #8892a8;
+    --border: rgba(0,212,255,0.12);
+    --border-2: rgba(0,212,255,0.25);
+    --font-h: 'Syne', sans-serif;
+    --font-b: 'DM Sans', sans-serif;
+    --font-m: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-b);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1,h2,h3,h4,h5 { font-family: var(--font-h); font-weight: 700; line-height: 1.15; color: #fff; }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-m);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border-2);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+  .accent { color: var(--accent); }
+  .accent-2 { color: var(--accent-2); }
+  .gold { color: var(--gold); }
+
+  /* ─── GRID PATTERN BG ─── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ─── COVER PAGE ─── */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+    background: var(--ink-2);
+  }
+
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  #cover::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-logo {
+    font-family: var(--font-h);
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-logo span { color: var(--accent); }
+
+  .cover-tagline {
+    font-family: var(--font-b);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    margin-top: 32px;
+    border: 1px solid var(--border-2);
+    background: rgba(0,212,255,0.06);
+    padding: 10px 28px;
+    border-radius: 2px;
+    font-family: var(--font-m);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 70px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-stat { text-align: center; }
+  .cover-stat-num {
+    font-family: var(--font-h);
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+  .cover-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cover-year {
+    position: absolute;
+    bottom: 32px;
+    right: 48px;
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+
+  .cover-est {
+    position: absolute;
+    bottom: 32px;
+    left: 48px;
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 80px 0; }
+  .section-alt { background: var(--ink-2); }
+  .section-title {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 50px;
+  }
+
+  /* ─── ABSTRACT ─── */
+  #abstract {
+    background: var(--ink-3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #abstract::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-size: 300px;
+    font-family: var(--font-h);
+    color: rgba(0,212,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .abstract-body {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .abstract-body p {
+    font-size: 17px;
+    line-height: 1.85;
+    color: #c8cfe0;
+    margin-bottom: 20px;
+  }
+
+  .abstract-body p:last-child { margin-bottom: 0; }
+
+  .abstract-highlight {
+    border-left: 3px solid var(--accent);
+    background: rgba(0,212,255,0.04);
+    padding: 20px 28px;
+    margin: 30px 0;
+    text-align: left;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .abstract-highlight p {
+    font-style: italic;
+    color: var(--text) !important;
+    font-size: 16px !important;
+  }
+
+  /* ─── MISSION / VISION ─── */
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  .mv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .mv-card:hover { border-color: var(--border-2); }
+
+  .mv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+
+  .mv-card.mission::before { background: var(--accent); }
+  .mv-card.vision::before { background: var(--accent-2); }
+  .mv-card.values::before { background: var(--gold); }
+  .mv-card.approach::before { background: var(--accent-3); }
+
+  .mv-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .mv-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .mv-card p { color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+
+  /* ─── COURSES ─── */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 24px;
+  }
+
+  .course-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-2);
+  }
+
+  .course-header {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .course-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .course-name {
+    font-family: var(--font-h);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .course-cat {
+    font-family: var(--font-m);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .course-duration {
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tabs-container { padding: 20px 24px; }
+
+  .tab-item {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .tab-level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .level-badge {
+    font-family: var(--font-m);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .level-basic { background: rgba(0,255,163,0.1); color: var(--accent-2); border: 1px solid rgba(0,255,163,0.2); }
+  .level-inter { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .level-adv { background: rgba(123,94,167,0.15); color: #a886e0; border: 1px solid rgba(123,94,167,0.3); }
+
+  .tab-topics {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CATEGORIES HEADER ─── */
+  .cat-section-header {
+    margin: 56px 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .cat-section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cat-section-title {
+    font-family: var(--font-h);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ─── PILLARS ─── */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .pillar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .pillar-num {
+    font-family: var(--font-h);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .pillar h4 { font-size: 16px; margin-bottom: 10px; }
+  .pillar p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── TABLE ─── */
+  .outline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 30px;
+  }
+
+  .outline-table th {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-2);
+    font-family: var(--font-m);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--card);
+  }
+
+  .outline-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .outline-table tr:hover td { background: rgba(0,212,255,0.02); }
+  .outline-table td:first-child { color: #fff; font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink-2);
+    border-top: 1px solid var(--border);
+    padding: 50px 0;
+    text-align: center;
+  }
+
+  footer .logo { font-family: var(--font-h); font-size: 32px; font-weight: 800; color: #fff; }
+  footer .logo span { color: var(--accent); }
+  footer p { color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ─── PAGE BREAK FOR PRINT ─── */
+  @media print {
+    .course-card { break-inside: avoid; }
+    #cover { page-break-after: always; }
+  }
+
+  @media (max-width: 700px) {
+    .mv-grid { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .cover-stats { gap: 30px; flex-wrap: wrap; justify-content: center; }
+    .cover-logo { font-size: 48px; }
+    .container { padding: 0 20px; }
+    .courses-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════════════ -->
+<section id="cover">
+  <div class="cover-logo">tech<span>Nest</span></div>
+  <div class="cover-tagline">Institute of Information Technology &amp; AI Sciences</div>
+  <div class="cover-badge">Official Company Profile — 2026</div>
+
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <span class="cover-stat-num">20+</span>
+      <span class="cover-stat-label">Courses</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-num">60+</span>
+      <span class="cover-stat-label">Levels & Tracks</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-num">100%</span>
+      <span class="cover-stat-label">Practical Focus</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-num">AI</span>
+      <span class="cover-stat-label">Powered Curriculum</span>
+    </div>
+  </div>
+
+  <div class="cover-est">EST. 2026 · PAKISTAN</div>
+  <div class="cover-year">TECHNEST.EDU.PK</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     ABSTRACT
+════════════════════════════════════════════════════ -->
+<section id="abstract" class="section">
+  <div class="container">
+    <div class="abstract-body">
+      <div class="tag">Abstract</div>
+      <h2 class="section-title" style="font-size:32px; margin-bottom:28px;">
+        Where <span class="accent">Skills</span> Meet the <span class="accent-2">Future</span>
+      </h2>
+
+      <p>
+        techNest Institute of Information Technology &amp; AI Sciences is a next-generation vocational training institution purpose-built for the demands of a rapidly digitising global economy. Founded on the conviction that practical, industry-aligned education is the single greatest lever of social mobility, techNest delivers a structured, tiered curriculum spanning foundational computing, creative digital media, modern web and software development, data science, cloud infrastructure, cybersecurity, and the cutting-edge frontier of Artificial Intelligence.
+      </p>
+
+      <div class="abstract-highlight">
+        <p>
+          "In an era where artificial intelligence is reshaping every profession and digital literacy is no longer optional, techNest exists to ensure that ambition — not geography, not background, not resources — is the only prerequisite for a transformative career in technology."
+        </p>
+      </div>
+
+      <p>
+        Each of techNest's twenty-plus programs is structured across three progressive levels — Basic, Intermediate, and Advanced — allowing learners to enter at the right point for their current knowledge and advance at a pace that suits their professional goals. From a first-time computer user earning their Certificate in Information Technology to a seasoned developer building autonomous AI agents, every learner at techNest follows a deliberate path toward demonstrable, employer-recognised competency.
+      </p>
+
+      <p>
+        This document constitutes the official company profile of techNest, encompassing our institutional identity, mission and vision statements, core pedagogical values, and the complete course catalogue with individual program outlines, learning objectives, and recommended durations. It is intended for prospective students, institutional partners, corporate training clients, and regulatory authorities alike.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="tag">About techNest</div>
+    <h2 class="section-title">A Different Kind of <span class="accent">Institute</span></h2>
+    <p class="section-sub">techNest is not a conventional classroom. It is a professionally engineered ecosystem where structured learning, live project work, and mentorship converge to produce industry-ready graduates.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h4>Tiered Learning Tracks</h4>
+        <p>Every course runs across Basic, Intermediate, and Advanced levels. Students build depth at their own pace with a clear progression roadmap.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h4>Project-Based Assessment</h4>
+        <p>Grades don't define graduates — portfolios do. Every level culminates in a live capstone project evaluated against real industry benchmarks.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h4>AI-Integrated Curriculum</h4>
+        <p>AI tools and workflows are woven into every discipline, from graphic design to networking, reflecting how professionals actually work today.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h4>Certified Instructors</h4>
+        <p>Every faculty member holds an active industry certification (Adobe, Cisco, Google, AWS, Meta) and maintains hands-on freelance or corporate practice.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">05</div>
+        <h4>Career Integration</h4>
+        <p>From resume workshops to client-ready freelance profiles, career readiness is embedded into the curriculum from day one — not bolted on at the end.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">06</div>
+        <h4>Flexible Delivery</h4>
+        <p>All programs are available in on-campus morning/evening batches and fully synchronous online mode, accommodating working professionals and students alike.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     MISSION & VISION
+════════════════════════════════════════════════════ -->
+<section class="section section-alt" id="mission">
+  <div class="container">
+    <div class="tag">Mission &amp; Vision</div>
+    <h2 class="section-title">Our <span class="accent">Purpose</span> &amp; Direction</h2>
+    <p class="section-sub">techNest is driven by a singular conviction: that accessible, rigorous technology education is the foundation of every individual's economic independence in the 21st century.</p>
+
+    <div class="mv-grid">
+
+      <div class="mv-card mission">
+        <div class="mv-icon">🎯</div>
+        <h3>Mission Statement</h3>
+        <p>To deliver transformative, industry-aligned technology education across every level of expertise — equipping individuals with the practical skills, professional mindset, and career-ready portfolios they need to compete and thrive in a global digital economy. We commit to accessible, structured, and outcome-driven learning that bridges the gap between aspiration and achievement.</p>
+      </div>
+
+      <div class="mv-card vision">
+        <div class="mv-icon">🔭</div>
+        <h3>Vision Statement</h3>
+        <p>To become the most respected institute of information technology and AI sciences in the region — a place where every graduate is recognised not by the certificate they hold, but by the competence they demonstrate. We envision a Pakistan where technological skill is a universal currency and techNest-trained professionals are sought after from Karachi to California.</p>
+      </div>
+
+      <div class="mv-card values">
+        <div class="mv-icon">⚡</div>
+        <h3>Core Values</h3>
+        <p><strong style="color:#fff;">Excellence without Compromise:</strong> We set the standard high and never lower it.<br/>
+        <strong style="color:#fff;">Inclusivity:</strong> Technology belongs to everyone — no background is a barrier.<br/>
+        <strong style="color:#fff;">Integrity:</strong> Honest assessments, honest outcomes.<br/>
+        <strong style="color:#fff;">Innovation:</strong> Our curriculum evolves as fast as the industry does.<br/>
+        <strong style="color:#fff;">Mentorship:</strong> Students are partners in growth, not passive recipients.</p>
+      </div>
+
+      <div class="mv-card approach">
+        <div class="mv-icon">🧠</div>
+        <h3>Pedagogical Approach</h3>
+        <p>techNest employs a 30/70 model: 30% structured theory to build conceptual foundations, and 70% hands-on practice to cement real-world application. Every lesson is anchored to an observable skill output. Students leave each class having built something, not merely having heard something — because in technology, doing is learning.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     COURSE CATALOGUE
+════════════════════════════════════════════════════ -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="tag">Course Catalogue</div>
+    <h2 class="section-title">20+ Programs, <span class="accent">60+ Learning Tracks</span></h2>
+    <p class="section-sub">Every program is structured across three levels. Duration shown is per level. Students earn a techNest Level Certificate upon completing each tier.</p>
+
+
+    <!-- ── CREATIVE & DESIGN ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">🎨 Creative &amp; Design</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Graphic Designing -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(240,192,96,0.12);">🖌️</div>
+            <div class="course-name" style="margin-top:10px;">Graphic Designing</div>
+            <div class="course-cat">Creative Design</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Design principles, color theory, typography, Adobe Photoshop essentials, raster vs vector, logo fundamentals, basic Canva workflows, brand identity basics.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Adobe Illustrator mastery, UI mockups, advanced typography, packaging design, social media kits, photo manipulation, pen tool precision, grid systems.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Motion graphics (After Effects), brand strategy, publication design (InDesign), print production, client-brief management, portfolio building, freelance pricing.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Editing -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">🎬</div>
+            <div class="course-name" style="margin-top:10px;">Video Editing</div>
+            <div class="course-cat">Media Production</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Videography fundamentals, Adobe Premiere Pro UI, timeline editing, cuts &amp; transitions, audio syncing, colour grading basics, export settings, YouTube/Reels formats.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">DaVinci Resolve colour grading, multi-camera editing, J/L cuts, sound design, motion title design, green screen (chroma key), storytelling principles.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">After Effects VFX, cinematic colour science, documentary editing workflow, AI-powered editing (CapCut AI, Runway), broadcast packaging, client production pipeline.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /creative grid -->
+
+
+    <!-- ── WEB & DEVELOPMENT ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">💻 Web &amp; Software Development</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Web Designing -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">🌐</div>
+            <div class="course-name" style="margin-top:10px;">Web Designing</div>
+            <div class="course-cat">Frontend Design</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">HTML5 semantic structure, CSS3 styling, Flexbox, responsive layouts, colour &amp; typography for web, Figma wireframing, Google Fonts, browser DevTools.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">CSS Grid, animations &amp; transitions, Bootstrap 5, Figma to code, dark mode, accessibility (WCAG), multi-page site projects, form design best practices.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">GSAP animations, Tailwind CSS, design systems, Framer &amp; Webflow, conversion-focused UX, A/B testing basics, performance optimisation, client delivery.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Development -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(123,94,167,0.15);">⚙️</div>
+            <div class="course-name" style="margin-top:10px;">Web Development</div>
+            <div class="course-cat">Full-Stack Engineering</div>
+          </div>
+          <div class="course-duration">8 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">JavaScript ES6+, DOM manipulation, Git &amp; GitHub, REST API consumption, Node.js fundamentals, npm, basic Express server, VS Code workflow.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">React.js, component architecture, hooks &amp; state management, MongoDB, Express CRUD APIs, JWT authentication, deployment (Vercel, Render), env variables.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Next.js 14 App Router, TypeScript, PostgreSQL, Docker basics, CI/CD pipelines, microservices intro, WebSockets, system design patterns, SaaS project capstone.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── DIGITAL COMMERCE ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">🛒 Digital Commerce &amp; Marketing</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Digital Marketing -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(240,192,96,0.12);">📣</div>
+            <div class="course-name" style="margin-top:10px;">Digital Marketing</div>
+            <div class="course-cat">Growth &amp; Marketing</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Digital marketing landscape, SEO on-page basics, Google Analytics 4 setup, social media marketing (Facebook/Instagram), content calendars, Meta Ads intro.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Advanced SEO &amp; keyword research (Ahrefs), Google Ads (Search &amp; Display), email marketing (Mailchimp), funnel building, conversion tracking, Meta Pixel.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Performance marketing strategy, Google Ads Performance Max, TikTok Ads, influencer strategy, AI-powered copywriting, marketing automation (HubSpot), ROI reporting.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E-Commerce Management -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">🏪</div>
+            <div class="course-name" style="margin-top:10px;">E-Commerce Management</div>
+            <div class="course-cat">Online Business</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">E-commerce models (B2B/B2C/D2C), product listing optimisation, marketplace selling (Daraz, Amazon, eBay), inventory basics, payment gateways, customer service.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Amazon FBA &amp; FBM deep-dive, product research tools (Helium 10), private labelling, dropshipping fundamentals, profit &amp; loss management, return handling.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Brand registry, Amazon PPC campaigns, international expansion, wholesale sourcing, data-driven pricing strategy, e-commerce automation tools, store scaling.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopify -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(123,94,167,0.15);">🟢</div>
+            <div class="course-name" style="margin-top:10px;">Shopify</div>
+            <div class="course-cat">E-Commerce Platform</div>
+          </div>
+          <div class="course-duration">5 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Shopify admin overview, theme setup &amp; customisation, product &amp; collection management, payment &amp; shipping configuration, domain setup, basic SEO.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Liquid templating basics, app integrations (Klaviyo, Judge.me, ReConvert), conversion rate optimisation, Shopify analytics, abandoned cart flows, upsells.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Shopify Plus features, custom Liquid development, headless Shopify (Hydrogen), API integrations, multi-currency &amp; markets, B2B storefronts, agency client delivery.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── IT FUNDAMENTALS ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">🖥️ IT Fundamentals &amp; Office</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- CIT -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">🎓</div>
+            <div class="course-name" style="margin-top:10px;">Certificate in IT (CIT)</div>
+            <div class="course-cat">IT Fundamentals</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Computer hardware &amp; OS fundamentals, Windows 11, file &amp; folder management, internet safety, email etiquette, cloud storage (Google Drive), printer &amp; peripheral setup.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">MS Office Suite (Word, Excel, PowerPoint, Outlook), data entry, basic troubleshooting, LAN/Wi-Fi setup, cybersecurity hygiene, digital communication tools.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Advanced Excel (pivot tables, VLOOKUP, macros), PowerBI dashboards, IT support workflows, system maintenance, intro to scripting, professional digital workflows.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office Automation -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(240,192,96,0.12);">📊</div>
+            <div class="course-name" style="margin-top:10px;">Office Automation</div>
+            <div class="course-cat">Productivity &amp; Automation</div>
+          </div>
+          <div class="course-duration">5 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">MS Word formatting &amp; templates, Excel basics, PowerPoint slide design, Outlook &amp; Teams, Google Workspace basics, digital filing systems.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Advanced Excel formulas, mail merge, Excel VBA macros intro, PowerPoint animation, SharePoint collaboration, Power Automate flow basics.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Power Automate complex workflows, Excel Power Query, PowerBI reports, RPA concepts (UiPath intro), chatbot automation, AI-assisted document generation.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── DATA & DATABASE ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">📊 Data &amp; Database Sciences</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Database Management -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">🗄️</div>
+            <div class="course-name" style="margin-top:10px;">Database Management</div>
+            <div class="course-cat">Data Engineering</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Relational database concepts, ERD design, MySQL setup, SQL fundamentals (SELECT, WHERE, JOIN, GROUP BY), primary &amp; foreign keys, CRUD operations.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Stored procedures, views, triggers, transactions, indexing &amp; query optimisation, PostgreSQL, MongoDB basics (NoSQL), database normalisation (1NF–3NF).</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Database administration, replication &amp; backups, Redis caching, database design for SaaS, cloud databases (AWS RDS, Supabase), data warehousing intro.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Analysis -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">📈</div>
+            <div class="course-name" style="margin-top:10px;">Data Analysis</div>
+            <div class="course-cat">Business Intelligence</div>
+          </div>
+          <div class="course-duration">7 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Data literacy, Excel for analysis, descriptive statistics, chart types &amp; when to use them, Google Sheets, data cleaning principles, intro to PowerBI.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Python (pandas, NumPy, Matplotlib), SQL analytics, PowerBI DAX, data storytelling, pivot analysis, Jupyter Notebooks, business KPI dashboards.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Statistical modelling, Seaborn &amp; Plotly, predictive analytics, A/B testing &amp; hypothesis testing, Tableau, data pipeline basics, capstone business case study.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── AI & MACHINE LEARNING ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">🤖 Artificial Intelligence &amp; Machine Learning</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- AI Engineering -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(123,94,167,0.2);">🧠</div>
+            <div class="course-name" style="margin-top:10px;">AI Engineering</div>
+            <div class="course-cat">Artificial Intelligence</div>
+          </div>
+          <div class="course-duration">8 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">AI/ML landscape, Python for AI, supervised &amp; unsupervised learning, scikit-learn, model training &amp; evaluation, linear &amp; logistic regression, decision trees.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Neural networks &amp; deep learning (TensorFlow/Keras), CNNs, RNNs, NLP fundamentals (NLTK, spaCy), transfer learning, model deployment (Flask/FastAPI).</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Transformer architecture, fine-tuning LLMs, LangChain, vector databases (Pinecone, Weaviate), RAG pipelines, MLOps (MLflow, Docker), AI system design.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Agent Development -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">🤖</div>
+            <div class="course-name" style="margin-top:10px;">AI Agent Development</div>
+            <div class="course-cat">Agentic AI</div>
+          </div>
+          <div class="course-duration">8 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">LLM fundamentals, OpenAI &amp; Anthropic APIs, prompt engineering, chatbot development (Python), tool-calling &amp; function calling, chat memory patterns.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">LangChain agents &amp; chains, multi-tool agents, web-scraping agents, RAG-based knowledge bots, LangGraph workflow orchestration, CrewAI multi-agent systems.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">AutoGen &amp; agency frameworks, voice AI agents, computer-use agents, agent evaluation &amp; safety, production deployment (AWS/GCP), SaaS agent product development.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generative AI & Prompt Engineering -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">✨</div>
+            <div class="course-name" style="margin-top:10px;">Generative AI &amp; Prompt Eng.</div>
+            <div class="course-cat">AI Applications</div>
+          </div>
+          <div class="course-duration">5 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">ChatGPT, Claude, Gemini mastery, zero-shot &amp; few-shot prompting, image generation (Midjourney, DALL·E, Stable Diffusion), AI writing tools, productivity automation.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Chain-of-thought prompting, system prompt design, AI video generation (Sora, Runway Gen-3), voice cloning, AI-augmented workflows for business use cases.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Advanced prompt patterns (ReAct, Tree-of-Thought), fine-tuning prompts for enterprise, building prompt libraries, AI ethics &amp; responsible use, client AI solution design.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── NETWORKING & SECURITY ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">🔐 Networking &amp; Cybersecurity</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Networking -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">🌐</div>
+            <div class="course-name" style="margin-top:10px;">Networking Fundamentals</div>
+            <div class="course-cat">Network Engineering</div>
+          </div>
+          <div class="course-duration">6 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">OSI &amp; TCP/IP models, IP addressing &amp; subnetting, MAC addressing, Ethernet, Wi-Fi standards, basic switching, router concepts, Packet Tracer intro.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">VLAN configuration, STP, OSPF &amp; EIGRP routing, NAT/PAT, DHCP &amp; DNS server setup, firewall basics, WAN technologies, network troubleshooting methodology.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">BGP, MPLS, QoS, network automation (Python &amp; Ansible), SD-WAN intro, cloud networking (AWS VPC), network design &amp; documentation, capstone lab exam.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CCNA -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">🏅</div>
+            <div class="course-name" style="margin-top:10px;">CCNA</div>
+            <div class="course-cat">Cisco Certification Prep</div>
+          </div>
+          <div class="course-duration">8 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">CCNA 200-301 Domain 1 &amp; 2: Network fundamentals, network access, VLANs, inter-VLAN routing, EtherChannel, STP variations, Cisco IOS CLI.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">CCNA Domain 3 &amp; 4: IP connectivity (static routes, OSPFv2), IP services (DHCP, DNS, NAT), ACLs, IPv6, QoS basics, wireless LAN fundamentals.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">CCNA Domain 5 &amp; 6: Security fundamentals, automation &amp; programmability (REST APIs, JSON, Python scripts), full mock exam lab, exam strategy &amp; registration guidance.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CCNP -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(123,94,167,0.2);">🏆</div>
+            <div class="course-name" style="margin-top:10px;">CCNP</div>
+            <div class="course-cat">Cisco Advanced Cert Prep</div>
+          </div>
+          <div class="course-duration">10 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">ENCOR (350-401) Part 1: Architecture (SD-Access, SD-WAN), virtualisation, infrastructure (Layer 2, OSPF, EIGRP, BGP basics), network assurance.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">ENCOR Part 2: Security (AAA, VPN, TrustSec), automation (Python, Ansible, RESTCONF/NETCONF, Cisco DNA Center), advanced troubleshooting labs.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Concentration exam (ENARSI): advanced routing (BGP, OSPF, EIGRP redistribution), VPN technologies, infrastructure security, full mock labs, exam readiness boot camp.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cybersecurity -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(240,96,96,0.12);">🛡️</div>
+            <div class="course-name" style="margin-top:10px;">Cybersecurity</div>
+            <div class="course-cat">Security Engineering</div>
+          </div>
+          <div class="course-duration">7 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">CIA triad, common threats (phishing, malware, ransomware), password security, MFA, VPN usage, firewall basics, digital hygiene, intro to Kali Linux.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">Network scanning (Nmap), vulnerability assessment, OWASP Top 10, basic penetration testing (Metasploit), SIEM intro, log analysis, incident response basics.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Ethical hacking methodology, web application pen testing, Active Directory attacks &amp; defence, digital forensics, threat intelligence, SOC analyst workflow, CEH prep.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── CLOUD & EMERGING ── -->
+    <div class="cat-section-header">
+      <span class="cat-section-title">☁️ Cloud Computing &amp; Emerging Tech</span>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Cloud Computing -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,212,255,0.12);">☁️</div>
+            <div class="course-name" style="margin-top:10px;">Cloud Computing</div>
+            <div class="course-cat">AWS / Azure / GCP</div>
+          </div>
+          <div class="course-duration">7 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Cloud models (IaaS, PaaS, SaaS), AWS core services (EC2, S3, RDS, IAM, VPC), billing &amp; cost management, AWS Free Tier projects, AWS Cloud Practitioner prep.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">AWS Solutions Architect Associate track, Lambda &amp; serverless, CloudFront CDN, Route 53, auto-scaling, load balancing, Azure fundamentals (AZ-900).</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">Multi-cloud architecture, Kubernetes (EKS/AKS), Terraform IaC, CI/CD on AWS (CodePipeline), cloud security best practices, FinOps, AWS SAA-C03 exam prep.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Programming -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-icon" style="background:rgba(0,255,163,0.1);">🐍</div>
+            <div class="course-name" style="margin-top:10px;">Python Programming</div>
+            <div class="course-cat">Software Development</div>
+          </div>
+          <div class="course-duration">7 weeks / level</div>
+        </div>
+        <div class="tabs-container">
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-basic">Basic</span></div>
+            <div class="tab-topics">Python syntax, data types, conditionals &amp; loops, functions, lists/dicts/tuples/sets, file I/O, error handling, modules, intro to OOP, IDE setup (VS Code).</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-inter">Intermediate</span></div>
+            <div class="tab-topics">OOP mastery, decorators, generators, regular expressions, web scraping (BeautifulSoup, Selenium), APIs (requests), SQLite, unit testing, virtual environments.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-level"><span class="level-badge level-adv">Advanced</span></div>
+            <div class="tab-topics">FastAPI / Django REST Framework, async Python, concurrency (threading, asyncio), packaging &amp; PyPI, CLI tool development, Python for AI/ML, project architecture.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── DURATION SUMMARY TABLE ── -->
+    <div class="cat-section-header" style="margin-top:70px;">
+      <span class="cat-section-title">📋 Program Duration Summary</span>
+    </div>
+
+    <table class="outline-table">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Basic</th>
+          <th>Intermediate</th>
+          <th>Advanced</th>
+          <th>Total (All Levels)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Graphic Designing</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Video Editing</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Web Designing</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Web Development</td><td>8 weeks</td><td>8 weeks</td><td>8 weeks</td><td>24 weeks</td></tr>
+        <tr><td>Digital Marketing</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>E-Commerce Management</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Shopify</td><td>5 weeks</td><td>5 weeks</td><td>5 weeks</td><td>15 weeks</td></tr>
+        <tr><td>Certificate in IT (CIT)</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Office Automation</td><td>5 weeks</td><td>5 weeks</td><td>5 weeks</td><td>15 weeks</td></tr>
+        <tr><td>Database Management</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>Data Analysis</td><td>7 weeks</td><td>7 weeks</td><td>7 weeks</td><td>21 weeks</td></tr>
+        <tr><td>AI Engineering</td><td>8 weeks</td><td>8 weeks</td><td>8 weeks</td><td>24 weeks</td></tr>
+        <tr><td>AI Agent Development</td><td>8 weeks</td><td>8 weeks</td><td>8 weeks</td><td>24 weeks</td></tr>
+        <tr><td>Generative AI &amp; Prompt Eng.</td><td>5 weeks</td><td>5 weeks</td><td>5 weeks</td><td>15 weeks</td></tr>
+        <tr><td>Networking Fundamentals</td><td>6 weeks</td><td>6 weeks</td><td>6 weeks</td><td>18 weeks</td></tr>
+        <tr><td>CCNA</td><td>8 weeks</td><td>8 weeks</td><td>8 weeks</td><td>24 weeks</td></tr>
+        <tr><td>CCNP</td><td>10 weeks</td><td>10 weeks</td><td>10 weeks</td><td>30 weeks</td></tr>
+        <tr><td>Cybersecurity</td><td>7 weeks</td><td>7 weeks</td><td>7 weeks</td><td>21 weeks</td></tr>
+        <tr><td>Cloud Computing</td><td>7 weeks</td><td>7 weeks</td><td>7 weeks</td><td>21 weeks</td></tr>
+        <tr><td>Python Programming</td><td>7 weeks</td><td>7 weeks</td><td>7 weeks</td><td>21 weeks</td></tr>
+      </tbody>
+    </table>
+
+    <p style="color:var(--muted); font-size:13px; margin-top:14px; font-style:italic;">
+      * Each level meets 5 days/week (Mon–Fri), 2 hours/day. Weekend batches available: 3 hours/session × 2 days.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CLOSING / CTA
+════════════════════════════════════════════════════ -->
+<section class="section section-alt">
+  <div class="container" style="text-align:center; max-width:720px; margin:0 auto;">
+    <div class="tag">Join techNest</div>
+    <h2 class="section-title" style="font-size:44px;">
+      Your Career in <span class="accent">Technology</span><br/>Starts Here.
+    </h2>
+    <p style="color:var(--muted); font-size:17px; line-height:1.8; margin: 24px 0 40px;">
+      Whether you are taking your very first step into the digital world or pushing toward a professional certification that opens global doors — techNest has the structure, the faculty, and the ambition to take you there. Enrollment is open year-round with rolling batch admissions.
+    </p>
+
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:50px;">
+      <div style="background:var(--card); border:1px solid var(--border-2); border-radius:4px; padding:18px 30px; text-align:center;">
+        <div style="font-family:var(--font-h); font-size:28px; font-weight:800; color:var(--accent);">📧</div>
+        <div style="font-family:var(--font-m); font-size:12px; color:var(--muted); margin-top:6px;">admissions@technest.edu.pk</div>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border-2); border-radius:4px; padding:18px 30px; text-align:center;">
+        <div style="font-family:var(--font-h); font-size:28px; font-weight:800; color:var(--accent-2);">📞</div>
+        <div style="font-family:var(--font-m); font-size:12px; color:var(--muted); margin-top:6px;">+92 300 000 0000</div>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border-2); border-radius:4px; padding:18px 30px; text-align:center;">
+        <div style="font-family:var(--font-h); font-size:28px; font-weight:800; color:var(--gold);">🌐</div>
+        <div style="font-family:var(--font-m); font-size:12px; color:var(--muted); margin-top:6px;">technest.edu.pk</div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin:0 auto 40px; max-width:300px;" />
+
+    <p style="color:var(--muted); font-size:13px; font-family:var(--font-m); letter-spacing:0.08em;">
+      TECHNEST INSTITUTE OF IT &amp; AI SCIENCES · EST. 2026 · PAKISTAN
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="logo">tech<span>Nest</span></div>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Courses</a>
+      <a href="#">Admissions</a>
+      <a href="#">Faculty</a>
+      <a href="#">Corporate Training</a>
+      <a href="#">Contact</a>
+    </div>
+    <p>© 2026 techNest Institute of Information Technology &amp; AI Sciences. All rights reserved.</p>
+    <p style="margin-top:8px; font-family:var(--font-m); font-size:11px; letter-spacing:0.06em;">EMPOWERING THE NEXT GENERATION OF TECHNOLOGY PROFESSIONALS</p>
+  </div>
+</footer>
+
+</body>
+</html>
